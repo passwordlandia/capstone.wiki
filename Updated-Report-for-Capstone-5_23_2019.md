@@ -1,6 +1,3 @@
-Welcome to the capstone wiki!
-
-This page is solely devoted to writing a summary of what I have been doing up to this point. 
 
 As of 5/23/19, I reflected on my work and found some old code in my previous repository at 
 
