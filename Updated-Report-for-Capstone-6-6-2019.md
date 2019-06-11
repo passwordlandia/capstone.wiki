@@ -21,14 +21,23 @@ repository into my working gcloud ssh directory and now I can create customizabl
 I will test line by line now to see how I can manage the network properly. This will be called lbtpriv for my
 private network and lbspub for my public network. In my subnet the flags I will need to clarify will be the following:
 
+gcloud compute firewall-rules create NAME (--action=ACTION     | --allow=PROTOCOL[:PORT[-PORT]],[…]) [--description=DESCRIPTION] [--destination-ranges=CIDR_RANGE,[CIDR_RANGE,…]] [--direction=DIRECTION] [--disabled] [--enable-logging] [--network=NETWORK; default="default"] [--priority=PRIORITY] [--rules=PROTOCOL[:PORT[-PORT]],[…]] [--source-ranges=CIDR_RANGE,[CIDR_RANGE,…]] [--source-service-accounts=EMAIL,[EMAIL,…]] [--source-tags=TAG,[TAG,…]] [--target-service-accounts=EMAIL,[EMAIL,…]] [--target-tags=TAG,[TAG,…]] [GCLOUD_WIDE_FLAG …]
 
+and 
+gcloud compute backend-services create BACKEND_SERVICE_NAME [--affinity-cookie-ttl=AFFINITY_COOKIE_TTL] [--no-cache-key-include-host] [--no-cache-key-include-protocol] [--no-cache-key-include-query-string] [--connection-draining-timeout=CONNECTION_DRAINING_TIMEOUT] [--custom-request-header=CUSTOM_REQUEST_HEADER] [--description=DESCRIPTION] [--enable-cdn] [--health-checks=HEALTH_CHECK,[…]] [--http-health-checks=HTTP_HEALTH_CHECK,[…]] [--https-health-checks=HTTPS_HEALTH_CHECK,[…]] [--iap=disabled|enabled,[oauth2-client-id=OAUTH2-CLIENT-ID,oauth2-client-secret=OAUTH2-CLIENT-SECRET]] [--load-balancing-scheme=LOAD_BALANCING_SCHEME; default="EXTERNAL"] [--port-name=PORT_NAME] [--protocol=PROTOCOL] [--session-affinity=SESSION_AFFINITY] [--signed-url-cache-max-age=SIGNED_URL_CACHE_MAX_AGE] [--timeout=TIMEOUT; default="30s"] [--cache-key-query-string-blacklist=[QUERY_STRING,…]     | --cache-key-query-string-whitelist=QUERY_STRING,[…]] [--global     | --region=REGION] [GCLOUD_WIDE_FLAG …]
 
+and
+The following table summarizes valid protocol and port specification combinations for GCP firewall rules:
 
+Specification	Example	Explanation
+No protocol and port	—	If you do not specify a protocol, the firewall rule applies to all protocols and their applicable ports.
+Protocol	tcp	If you specify a protocol without any port information, the firewall rule applies to that protocol and all of its applicable ports.
+Protocol and single port	tcp:80	If you specify a protocol and a single port, the firewall rule applies to just that port of the protocol.
+Protocol and port range	tcp:20-22	If you specify a protocol and a port range, the firewall rule applies to just the port range for the protocol.
+Combinations	icmp,tcp:80,tcp:443,udp:67-69	If you specify a comma-delimited list of protocols or protocols and ports, the firewall rule applies to each of the specified protocols and ports. For more information, see creating firewall rules.
 
+and finally when configuring the instance use 
+gcloud compute instances create INSTANCE_NAMES [INSTANCE_NAMES …] [--accelerator=[count=COUNT],[type=TYPE]] [--async] [--no-boot-disk-auto-delete] [--boot-disk-device-name=BOOT_DISK_DEVICE_NAME] [--boot-disk-size=BOOT_DISK_SIZE] [--boot-disk-type=BOOT_DISK_TYPE] [--can-ip-forward] [--create-disk=[PROPERTY=VALUE,…]] [--csek-key-file=FILE] [--deletion-protection] [--description=DESCRIPTION] [--disk=[auto-delete=AUTO-DELETE],[boot=BOOT],[device-name=DEVICE-NAME],[mode=MODE],[name=NAME]] [--hostname=HOSTNAME] [--labels=[KEY=VALUE,…]] [--local-ssd=[device-name=DEVICE-NAME],[interface=INTERFACE]] [--machine-type=MACHINE_TYPE] [--maintenance-policy=MAINTENANCE_POLICY] [--metadata=KEY=VALUE,[KEY=VALUE,…]] [--metadata-from-file=KEY=LOCAL_FILE_PATH,[…]] [--min-cpu-platform=PLATFORM] [--network=NETWORK] [--network-interface=[PROPERTY=VALUE,…]] [--network-tier=NETWORK_TIER] [--preemptible] [--private-network-ip=PRIVATE_NETWORK_IP] [--no-require-csek-key-create] [--no-restart-on-failure] [--shielded-integrity-monitoring] [--shielded-secure-boot] [--shielded-vtpm] [--source-instance-template=SOURCE_INSTANCE_TEMPLATE] [--subnet=SUBNET] [--tags=TAG,[TAG,…]] [--zone=ZONE] [--address=ADDRESS     | --no-address] [--boot-disk-kms-key=BOOT_DISK_KMS_KEY : --boot-disk-kms-keyring=BOOT_DISK_KMS_KEYRING --boot-disk-kms-location=BOOT_DISK_KMS_LOCATION --boot-disk-kms-project=BOOT_DISK_KMS_PROJECT] [--custom-cpu=CUSTOM_CPU --custom-memory=CUSTOM_MEMORY : --custom-extensions --custom-vm-gen=CUSTOM_VM_GEN] [--image-project=IMAGE_PROJECT --image=IMAGE     | --image-family=IMAGE_FAMILY] [--node=NODE     | --node-affinity-file=NODE_AFFINITY_FILE     | --node-group=NODE_GROUP] [--public-ptr     | --no-public-ptr] [--public-ptr-domain=PUBLIC_PTR_DOMAIN     | --no-public-ptr-domain] [--scopes=[SCOPE,…]     | --no-scopes] [--service-account=SERVICE_ACCOUNT     | --no-service-account] [GCLOUD_WIDE_FLAG …]
 
-
-
-
-
-
+I will be using what I need and marking off the things I don't need like --node=NODE or --scopes=SCOPE. 
 `
