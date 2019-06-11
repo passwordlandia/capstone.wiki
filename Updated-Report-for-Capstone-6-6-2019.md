@@ -20,11 +20,15 @@ us designation in each region and zone because it is predefaulted into this and 
 the code line by line. Since I did the step above I no longer have to do this anymore, b/c I have cloned my
 repository into my working gcloud ssh directory and now I can create customizable subnets as my next step which
 I will test line by line now to see how I can manage the network properly. This will be called lbtpriv for my
-private network and lbspub for my public network. In my subnet the flags I will need to clarify will be the following:
+private network and lbspub for my public network. In my firewall the flags I will need to clarify will be the following:
 
 gcloud compute firewall-rules create NAME (--action=ACTION     | --allow=PROTOCOL[:PORT[-PORT]],[…]) [--description=DESCRIPTION] [--destination-ranges=CIDR_RANGE,[CIDR_RANGE,…]] [--direction=DIRECTION] [--disabled] [--enable-logging] [--network=NETWORK; default="default"] [--priority=PRIORITY] [--rules=PROTOCOL[:PORT[-PORT]],[…]] [--source-ranges=CIDR_RANGE,[CIDR_RANGE,…]] [--source-service-accounts=EMAIL,[EMAIL,…]] [--source-tags=TAG,[TAG,…]] [--target-service-accounts=EMAIL,[EMAIL,…]] [--target-tags=TAG,[TAG,…]] [GCLOUD_WIDE_FLAG …]
 
-and 
+and for my subnets use
+
+gcloud compute networks subnets create NAME --network=NETWORK --range=RANGE [--description=DESCRIPTION] [--enable-flow-logs] [--enable-private-ip-google-access] [--region=REGION] [--secondary-range=PROPERTY=VALUE,[…]] [GCLOUD_WIDE_FLAG …]
+
+and for my backend services use
 
 gcloud compute backend-services create BACKEND_SERVICE_NAME [--affinity-cookie-ttl=AFFINITY_COOKIE_TTL] [--no-cache-key-include-host] [--no-cache-key-include-protocol] [--no-cache-key-include-query-string] [--connection-draining-timeout=CONNECTION_DRAINING_TIMEOUT] [--custom-request-header=CUSTOM_REQUEST_HEADER] [--description=DESCRIPTION] [--enable-cdn] [--health-checks=HEALTH_CHECK,[…]] [--http-health-checks=HTTP_HEALTH_CHECK,[…]] [--https-health-checks=HTTPS_HEALTH_CHECK,[…]] [--iap=disabled|enabled,[oauth2-client-id=OAUTH2-CLIENT-ID,oauth2-client-secret=OAUTH2-CLIENT-SECRET]] [--load-balancing-scheme=LOAD_BALANCING_SCHEME; default="EXTERNAL"] [--port-name=PORT_NAME] [--protocol=PROTOCOL] [--session-affinity=SESSION_AFFINITY] [--signed-url-cache-max-age=SIGNED_URL_CACHE_MAX_AGE] [--timeout=TIMEOUT; default="30s"] [--cache-key-query-string-blacklist=[QUERY_STRING,…]     | --cache-key-query-string-whitelist=QUERY_STRING,[…]] [--global     | --region=REGION] [GCLOUD_WIDE_FLAG …]
 
